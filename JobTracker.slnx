@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="JobTracker.Api/JobTracker.Api.csproj" />
+  <Project Path="JobTracker.Application/JobTracker.Application.csproj" />
+  <Project Path="JobTracker.Domain/JobTracker.Domain.csproj" />
+  <Project Path="JobTracker.Infrastructure/JobTracker.Infrastructure.csproj" />
+</Solution>
