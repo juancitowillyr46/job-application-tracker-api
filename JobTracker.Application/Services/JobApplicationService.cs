@@ -3,23 +3,29 @@ using JobTracker.Application.Interfaces;
 using JobTracker.Domain.Entities;
 using JobTracker.Domain.Enums;
 
+
 namespace JobTracker.Application.Services;
 
 public class JobApplicationService : IJobApplicationService
 {
-    private static readonly List<JobApplication> _db = new();
-    public Task<List<JobApplication>> GetAllAsync()
+   private readonly IJobApplicationRepository _repo;
+
+   public JobApplicationService(IJobApplicationRepository repo)
     {
-        return Task.FromResult(_db);
+        _repo = repo;
     }
 
-    public Task<JobApplication> GetByIdAsync(Guid id)
+    public async Task<List<JobApplication>> GetAllAsync()
     {
-        var item = _db.FirstOrDefault(x => x.Id == id) ?? throw new Exception("Not found");
-        return Task.FromResult(item);
+        return await _repo.GetAllAsync();
     }
 
-    public Task<JobApplication> CreateAsync(CreateJobApplicationDto dto)
+    public async Task<JobApplication> GetByIdAsync(Guid id)
+    {
+        return await _repo.GetByIdAsync(id);
+    }
+
+    public async Task<JobApplication> CreateAsync(CreateJobApplicationDto dto)
     {
         var job = new JobApplication
         {
@@ -29,8 +35,9 @@ public class JobApplicationService : IJobApplicationService
             Status = ApplicationStatus.Applied
         };
 
-        _db.Add(job);
+        await _repo.AddAsync(job);
+        await _repo.SaveChangeAsync();
 
-        return Task.FromResult(job);
+        return job;
     }
 }
